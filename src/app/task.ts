@@ -1,7 +1,7 @@
 export interface Task {
   id?: number;
   title?: string;
-  deadline?: Date;
+  deadline?: Date | string;
   completed?: boolean;
   archived?: boolean;
 }

@@ -1,7 +1,8 @@
 <div class="container">
     <div class="tasks">
         @for ( task of tasks; track task.id) {
-            <div class='task'>
+            <mat-card appearance="outlined" class="task">
+              <mat-card-content class="task-content">
                 <div class="title">{{task.title}}</div>
                 <div class="deadline">
                     @if (task.deadline) {
@@ -9,9 +10,12 @@
                     }
                 </div>
                 <div class="actions">
-                    <button (click)="deleteTask(task)">Delete</button>
+                    <button matIconButton type="button" aria-label="Delete task" (click)="deleteTask(task)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
                 </div>
-            </div>
+              </mat-card-content>
+            </mat-card>
         }
     </div>
 </div>

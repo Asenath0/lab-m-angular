@@ -5,23 +5,6 @@
   width: 450px;
 }
 
-button {
-  padding: 0.75rem 1.2rem;
-  background-color: #333;
-  color: #fff;
-  border: none;
-  border-radius: 8px;  
-  font-family: Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-button:hover {
-  background-color: #555;
-}
-
 .tasks {
   display: flex;
   flex-flow: column wrap;
@@ -29,15 +12,8 @@ button:hover {
   width: 100%;
 }
 
-.task {
-  font-family: Arial, sans-serif;
-  background-color: #fefefe;
-  border-radius: 15px;
-  padding: 1.5rem 2rem;
-  box-shadow: 0 0 10px #bbb;
+.task-content {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  box-sizing: border-box;
-  vertical-align: middle;
   align-items: center;
 }

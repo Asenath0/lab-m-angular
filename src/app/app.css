@@ -1,13 +1,19 @@
-header {
-    background-color: #fefefe;
-    padding: 10px 20px;
+.header {
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
-    font-family: Arial, sans-serif;
-    color: #555;
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+nav {
     display: flex;
-    gap: 20px;
-    justify-content: flex-start;
-    align-items: center;
+    gap: 8px;
+}
+
+nav a.active {
+    background-color: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
 }
 
 footer {

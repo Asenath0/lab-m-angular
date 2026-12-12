@@ -1,13 +1,25 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { forkJoin, Observable } from 'rxjs';
 import { Task } from '../task';
 import { Tasks as TasksService } from '../tasks';
-import {FormsModule} from '@angular/forms';
-import { forkJoin, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-tasks',
   imports: [
-    FormsModule
+    FormsModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatCardModule
   ],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css',
@@ -32,13 +44,25 @@ export class Tasks {
     });
   }
 
+  canAddTask(): boolean {
+    return !this.isProcessing && !!this.newTask.title?.trim();
+  }
+
+  canArchiveCompleted(): boolean {
+    return !this.isProcessing && this.tasks.some(task => task.completed);
+  }
+
   addTask() {
-    if (this.newTask.title === undefined) {
+    if (!this.canAddTask()) {
       return;
     }
 
     this.newTask.completed = false
     this.newTask.archived = false
+
+    if (this.newTask.deadline instanceof Date) {
+      this.newTask.deadline = this.newTask.deadline.toISOString().split('T')[0];
+    }
 
     this.tasks.unshift(this.newTask)
 
@@ -58,6 +82,10 @@ export class Tasks {
   }
 
   archiveCompleted() {
+    if (!this.canArchiveCompleted()) {
+      return;
+    }
+
     const observables: Observable<any>[] = [];
     for (const task of this.tasks) {
       if (!task.completed) {

@@ -6,65 +6,13 @@
 }
 
 .new-task {
-  font-family: Arial, sans-serif;
-  background-color: #fefefe;
   border-radius: 15px;
   padding: 1.5rem 2rem;
-  box-shadow: 0 0 10px #bbb;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   box-sizing: border-box;
   width: 100%;
-}
-
-.form-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.form-row label {
-  font-size: 0.9rem;
-  font-weight: bold;
-  color: #333;
-}
-
-.form-row input {
-  padding: 0.6rem 0.8rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 1rem;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.form-row input:focus {
-  border-color: #666;
-}
-
-.form-row input:disabled {
-  background-color: #f0f0f0;
-  cursor: not-allowed;
-}
-
-button {
-  margin-top: 0.5rem;
-  padding: 0.75rem 1.2rem;
-  background-color: #333;
-  color: #fff;
-  border: none;
-  border-radius: 8px;  
-  font-family: Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-button:hover {
-  background-color: #555;
 }
 
 .tasks {
@@ -74,15 +22,10 @@ button:hover {
   width: 100%;
 }
 
-.task {
-  font-family: Arial, sans-serif;
-  background-color: #fefefe;
-  border-radius: 15px;
-  padding: 1.5rem 2rem;
-  box-shadow: 0 0 10px #bbb;
+.task-content {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  box-sizing: border-box;
+  align-items: center;
 }
 
 .completed {
